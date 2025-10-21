@@ -2,8 +2,8 @@
 {
   programs.git = {
     enable = true;
-    userName = "YOUR_NAME"; # TODO replace
-    userEmail = "YOUR_EMAIL"; # TODO replace
+    userName = "Christoph Leygraf";
+    userEmail = "christoph@leygraf.de";
 
     lfs.enable = true;
 

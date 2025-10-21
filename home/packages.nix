@@ -2,26 +2,59 @@
 {
   home = {
     packages = with pkgs; [
-      # dev tools
+      zsh
+      wget
       curl
-      vim
-      tmux
+      rsync
       htop
-      tree
-      ripgrep
+      btop
+      inetutils
+      tmux
+      eza
+      bat
+      git
+      gnupg
+      vim
+      neovim
+      gnumake
+      peco
+      go
+      _1password-cli
+      kubectl
+      kubectx
+      kubernetes-helm-wrapped
+      zellij
+      #tailscale
+      glab
       gh
-      zoxide
-
-      # programming languages
-      mise # node, deno, bun, rust, python, etc.
-
-      # misc
+      #jfrog-cli
+      awscli2
+      eksctl
+      hcloud
+      google-cloud-sdk
+      marp-cli
+      markdownlint-cli
+      qrencode
+      mc
+      docker
+      #ranger
+      lazygit
+      lazydocker
+      #jdk21
+      #maven
+      ripgrep
+      fzf
+      yazi
+      tree-sitter
+      #nodejs
+      fd
+      sshuttle
+      devcontainer
+      kind
+      #cloud-provider-kind
+      viddy
+      istioctl
       nil
-      biome
-      nixfmt-rfc-style
-      yt-dlp
-      ffmpeg
-      ollama
 
       # fonts
       nerd-fonts.fira-code

@@ -4,8 +4,10 @@
     ./packages.nix
     ./git.nix
     ./shell.nix
-    ./mise.nix
   ];
+
+  # Enable nix-index and its command-not-found helper.
+  programs.nix-index.enable = true;
 
   home = {
     username = primaryUser;
