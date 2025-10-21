@@ -1,4 +1,4 @@
-# Christoph Leygraf's nic configuration
+# Christoph Leygraf's NIX configuration
 
 Based on Ben Gubler's work: [nix-macos-starter](https://github.com/bgub/nix-macos-starter)
 
