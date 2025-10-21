@@ -16,32 +16,32 @@
     # nixpkgs is best for CLI tools
     casks = [
       # OS enhancements
-      "aerospace"
-      "cleanshot"
-      "hiddenbar"
-      "raycast"
-      "betterdisplay"
+      #"aerospace"
+      #"cleanshot"
+      #"hiddenbar"
+      #"raycast"
+      #"betterdisplay"
 
       # dev
-      "cursor"
+      #"cursor"
       "ghostty"
       "visual-studio-code"
       "zed"
 
       # messaging
-      "discord"
-      "slack"
-      "signal"
+      #"discord"
+      #"slack"
+      #"signal"
 
       # other
       "1password"
-      "anki"
+      #"anki"
       "brave-browser"
       "obsidian"
       "protonvpn"
-      "spotify"
-      "thebrowsercompany-dia"
-      "zen"
+      #"spotify"
+      #"thebrowsercompany-dia"
+      #"zen"
     ];
     brews = [
       "docker"
