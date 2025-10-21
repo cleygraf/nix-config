@@ -1,12 +1,6 @@
-# Nix macOS Starter
+# Christoph Leygraf's nic configuration
 
-A beginner-friendly Nix configuration for macOS using flakes, nix-darwin, Home Manager, and Mise.
-
-## About
-
-A clean, well-documented starting point for managing your macOS system declaratively with Nix. Includes sensible defaults for development tools, shell configuration, and system settings.
-
-**Author:** Ben Gubler
+Based on Ben Gubler's work: [nix-macos-starter](https://github.com/bgub/nix-macos-starter)
 
 ## Prerequisites
 
@@ -30,14 +24,14 @@ cd ~/.config/nix
 
 **Replace all placeholders:**
 
-- `flake.nix`: `YOUR_USERNAME` (this sets the username for the entire system)
-- `home/git.nix`: `YOUR_NAME`, `YOUR_EMAIL`
+- `flake.nix`: `cleygraf` (this sets the username for the entire system)
+- `home/git.nix`: `Christoph Leygraf`, `christoph@leygraf.de`
 
 ### 3. Apply the Configuration
 
 ```bash
 # Build and switch to the configuration
-darwin-rebuild switch --flake .#my-macbook
+darwin-rebuild switch --flake .#mbp16m3
 
 # Or use the alias after initial setup
 nix-switch
@@ -45,11 +39,7 @@ nix-switch
 
 ## What's Included
 
-**Development Tools**: [mise](https://mise.jdx.dev/) for Node.js/Python/Rust/etc., Zsh with Starship prompt, essential CLI tools (curl, vim, tmux, htop, tree, ripgrep, gh, zoxide), code quality tools (nil, biome, nixfmt-rfc-style)
-
-**GUI Applications**: Cursor, Ghostty, VS Code, Zed, Raycast, CleanShot, HiddenBar, BetterDisplay, Discord, Slack, 1Password, Brave Browser, Obsidian, Spotify
-
-**System Configuration**: Git setup, macOS optimizations (Finder, Touch ID sudo), Nix settings (flakes, garbage collection), declarative Homebrew management
+My grown collections of commands and applications.
 
 ## Project Structure
 
@@ -65,9 +55,8 @@ nix-macos-starter/
 │   ├── packages.nix             # Package declarations and mise setup
 │   ├── git.nix                  # Git configuration
 │   ├── shell.nix                # Shell configuration
-│   └── mise.nix                 # Development runtime management
-└── hosts/
-    └── my-macbook/
+│└── hosts/
+    └── mbp16m3/
         ├── configuration.nix    # Host-specific packages and settings
         └── shell-functions.sh   # Custom shell scripts
 ```
@@ -92,3 +81,5 @@ nix-macos-starter/
 
 - [Ethan Niser](https://github.com/ethanniser) for his [config repo](https://github.com/ethanniser/config) which I used as a reference for this project.
 - David Haupt's excellent [tutorial series](https://davi.sh/blog/2024/01/nix-darwin/) which (although slightly outdated) helped me understand the basics of Nix.
+- Ben Gubler's work sample repository: [nix-macos-starter](https://github.com/bgub/nix-macos-starter)
+
