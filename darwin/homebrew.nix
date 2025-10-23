@@ -129,6 +129,7 @@
       "font-cascadia-code-pl"
       "font-sauce-code-pro-nerd-font"
     ];
+
     brews = [
       "mas"
       "watch"
@@ -146,5 +147,16 @@
     taps = [
       "zkondor/dist"
     ];
+
+    masApps = {
+#      "MarkDownload - Markdown Web Clipper" = 1554029832;
+      "1Password for Safari" = 1569813296;
+#      "Daily Wallpaper - für Bing" = 920897043;
+      "Jump Desktop" = 524141863;
+#      "Drafts" = 1435957248;
+      "Microsoft Remote Desktop" = 1295203466;
+      "Obsidian Web Clipper" = 6720708363;
+      "Actions For Obsidian" = 1659667937;
+    };
   };
 }
