@@ -2,14 +2,14 @@
 {
   programs.git = {
     enable = true;
-    userName = "Christoph Leygraf";
-    userEmail = "christoph@leygraf.de";
+    settings.user.name = "Christoph Leygraf";
+    settings.user.email = "christoph@leygraf.de";
 
     lfs.enable = true;
 
     ignores = [ "**/.DS_STORE" ];
 
-    extraConfig = {
+    settings = {
       github = {
         user = primaryUser;
       };
