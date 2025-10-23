@@ -68,19 +68,19 @@
       "languagetool-desktop"
       #"devonthink"
       #"duet"
-      "bambu-studio"
       #"krisp"
       #"macwhisper"
       #"bettertouchtool"
       "hazel"
-      "jordanbaird-ice"
+      #"jordanbaird-ice"
       "caffeine"
       #"znotch"
       "synology-drive"
 
       # Making
-      #"autodesk-fusion"
+      "autodesk-fusion"
       #"kicad"
+      "bambu-studio"
       #"prusaslicer"
 
       # Media
@@ -104,7 +104,7 @@
       #"the-unarchiver"
       "royal-tsx"
       "warp"
-      #"bing-wallpaper"
+      "bing-wallpaper"
       #"raspberry-pi-imager"
       #"evernote"
       #"google-drive"
@@ -118,7 +118,7 @@
       "rustdesk"
       "ghostty"
       "block-goose"
-
+      "tailscale-app"
       
       # ai
       "lm-studio"
