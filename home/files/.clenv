@@ -1,0 +1,145 @@
+echo "\nLoading user .clenv at $(date +"%Z %Y-%m-%d %H:%M:%S")"
+#
+# Added by christoph@leygraf.de 2018-07-31
+#
+# Setup '$PATH'
+# moved from .profile by chris@leygraf.de 2022-07-23
+if [ -d /usr/local/bin ]; then
+	export PATH=/usr/local/bin:$PATH
+fi
+if [ -d /usr/local/sbin ]; then
+	export PATH=/usr/local/sbin:$PATH
+fi
+if [ -d ~/bin ]; then
+	export PATH=~/bin:$PATH
+fi
+if [ -d ~/local/bin ]; then
+	export PATH=~/local/bin:$PATH
+fi
+# Include snap in $PATH
+if [ -d /snap/bin ];
+then
+    PATH="/snap/bin:$PATH"
+fi
+# Homebrew
+if [ -f /opt/homebrew/bin/brew ]; 
+then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+# Check for homebrew on LINUX
+test -d ~/.linuxbrew && eval "$(~/.linuxbrew/bin/brew shellenv)"
+test -d /home/linuxbrew/.linuxbrew && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+# Add Nix paths ny chris@leygraf.de 2022-09-17
+OLD_PATH=$PATH && PATH=""
+if [ -d /nix/var/nix/profiles/default/bin ]; then
+	export PATH=/nix/var/nix/profiles/default/bin:$PATH
+fi
+if [ -d ~/.nix-profile/bin ]; then
+	export PATH=~/.nix-profile/bin:$PATH
+fi
+# Nix home manager
+if [ -f $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh ]; then
+  source $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh
+fi
+# Nix-darwin /etc/static/bashrc
+if [ -f /etc/static/bashrc ]; then
+  source /etc/static/bashrc > /dev/null 2>&1
+fi
+export PATH=$OLD_PATH:$PATH
+#
+# (moved from .profile)
+#
+alias sp="source ~/.zshrc"
+alias ss="sudo su -"
+alias bs="brew search"
+# tmux & zellij ...
+alias tmi='tmux has-session -t "cleygraf@$HOST" || tmux new-session -d -s "cleygraf@$HOST" && tmux -u -CC attach -t "cleygraf@$HOST"'
+alias tm='tmux has-session -t "cleygraf@$HOST" || tmux new-session -d -s "cleygraf@$HOST" && tmux -u attach -t "cleygraf@$HOST"'
+alias zellij="zellij attach --create \"$USER$(if [ "XX$HOST" != "XX" ]; then echo "@$HOST"; elif [ "xx$HOSTNAME" != "XX" ]; then echo "@$HOSTNAME"; fi)\""
+# ssh
+alias sshu="ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no"
+alias shgw="ssh -l cleygraf home-gw.leyux.org"
+alias spgw="ssh -l cleygraf praxis-gw.leyux.org"
+alias snwn="ssh -l cleygraf nixos-wn.leyux.org"
+alias sdoc="ssh cleygraf@docker.wn.leyux.de"
+alias soct="ssh cleygraf@octopi.wn.leyux.org"
+alias sgw="ssh -l cleygraf gw.wn.leyux.de"
+alias sk3s="ssh cleygraf@k3s.wn.leyux.de"
+alias sub="ssh cleygraf@ubuntu22"
+alias vssh='vagrant ssh'
+# k8s
+alias k='kubectl'
+alias kx='f() { [ "$1" ] && kubectl config use-context $1 || kubectl config current-context ; } ; f'
+alias kn='f() { [ "$1" ] && kubectl config set-context --current --namespace $1 || kubectl config view --minify | grep namespace | cut -d" " -f6 ; } ; f'
+alias kgc="kubectl config get-contexts"
+alias kuc="kubectl config use-context"
+# git
+alias gs="git status"
+alias gc="git commit"
+alias gd="git diff "
+# Markdown
+alias mdl="docker run --rm --init -v $PWD:/code/ registry.gitlab.com/pipeline-components/markdownlint:latest - --style all -i -r ~MD004,~MD009,~MD013,~MD025,~MD032,~MD041 --warnings"
+alias marp='docker run --rm --init -v $PWD:/home/marp/app/ -e LANG=$LANG -e MARP_USER="$(id -u):$(id -g)" marpteam/marp-cli'
+
+#
+# colorls support
+# https://github.com/athityakumar/colorls
+alias ls="ls -G"
+alias lc='colorls -A --sd'
+alias llc='colorls -lA --sd'
+
+# If available use eza instead of default 'ls'
+if command -v eza &> /dev/null
+then
+       alias ls="eza --icons=always"
+       alias ll="eza --git -l -a --icons=always"
+       alias lt="eza --git -l -a --tree --icons=always"
+else
+       #alias ll="ls -al --color=auto"
+       alias ll="ls -alG"
+fi
+
+# Use peco to easily search history
+# Inspired by https://github.com/craftzdog/dotfiles-public/blob/master/.config/fish/functions/peco_select_history.fish
+psh () {
+  if [ "$#" -eq "0" ]; then
+    peco_flags="--layout=bottom-up"
+  else
+    peco_flags="--layout=bottom-up --query $argv"
+  fi
+
+  history -r 1 | sed 's/^ *[0-9]* *//g'| uniq | peco $peco_flags | read bar
+
+  if [ $bar ]; then
+    print -z "$bar"
+  fi
+}
+
+# 1Password cli plugins - disabled because AWS plugin is failing
+#if [ -f ~/.config/op/plugins.sh ]; then
+#  source ~/.config/op/plugins.sh
+#fi
+
+# Detect shell and setup accordingly
+unset MYSHELL
+var1="$(echo "${SHELL//-/}")"
+var2="$(echo "${var1##/*/}")"
+if [ "$var2" = "zsh" ]; then           # zsh
+  MYSHELL=`command -v zsh`
+  # All zsh specific stuff goes here!
+  echo "zsh detected"
+  if [ -f ~/.clenv_zsh ]; then
+    source ~/.clenv_zsh
+  fi
+elif [ "$var2" = "bash" ] || [ $var2 = "sh" ]; then        # bash
+  MYSHELL=`command -v bash`
+  echo "sh/bash detected"
+  # All bash specific stuff goes here!
+fi
+
+# Check for a WSl setup
+if ! [ -z ${WSLENV+x} ];
+then
+       export ANSIBLE_CONFIG=./ansible.cfg
+       export VAGRANT_WSL_ENABLE_WINDOWS_ACCESS="1"
+fi

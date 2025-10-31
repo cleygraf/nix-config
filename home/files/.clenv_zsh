@@ -1,0 +1,147 @@
+echo "\nLoading user .clenv_zsh at $(date +"%Z %Y-%m-%d %H:%M:%S")"
+# 2013-02-21 14:45:29 by chris@leygraf.de
+# no more "are you sure" questions 
+#set normstarsilent
+
+### Added by christoph@leygraf.de 2022-11-09 ###
+# Stolen from https://raw.githubusercontent.com/ChristianLempa/dotfiles/main/.zsh/starship.zsh
+# find out which distribution we are running on
+#LFILE="/etc/*-release"
+LFILE="/etc/lsb-release"
+MFILE="/System/Library/CoreServices/SystemVersion.plist"
+if [[ -f $LFILE ]]; then
+  _distro=$(awk '/^ID=/' /etc/*-release | awk -F'=' '{ print tolower($2) }')
+  echo "$_distro detected"
+elif [[ -f $MFILE ]]; then
+  _distro="macos"
+fi
+
+# set an icon based on the distro
+# make sure your font is compatible with https://github.com/lukas-w/font-logos
+case $_distro in
+    *kali*)                  ICON="ﴣ";;
+    *arch*)                  ICON="";;
+    *debian*)                ICON="";;
+    *raspbian*)              ICON="";;
+    *ubuntu*)                ICON="";;
+    *elementary*)            ICON="";;
+    *fedora*)                ICON="";;
+    *coreos*)                ICON="";;
+    *gentoo*)                ICON="";;
+    *mageia*)                ICON="";;
+    *centos*)                ICON="";;
+    *opensuse*|*tumbleweed*) ICON="";;
+    *sabayon*)               ICON="";;
+    *slackware*)             ICON="";;
+    *linuxmint*)             ICON="";;
+    *alpine*)                ICON="";;
+    *aosc*)                  ICON="";;
+    *nixos*)                 ICON="";;
+    *devuan*)                ICON="";;
+    *manjaro*)               ICON="";;
+    *rhel*)                  ICON="";;
+    *macos*)                 ICON="";;
+    *)                       ICON="";;
+esac
+
+export DISTRO_ICON="$ICON"
+
+# Simple default prompt (might be overwriten later)
+export PROMPT=$'\n'"%F{2}%B[%n@%m %1~]%(#.#.$) %b%F{0}"
+ 
+# Enable colors
+autoload -U colors && colors
+
+### Added by christoph@leygraf.de 2020-09-12 ###
+# from https://stackoverflow.com/questions/842338/how-do-i-tell-zsh-to-write-the-current-shells-history-to-my-history-file
+HISTSIZE=10000
+SAVEHIST=10000
+if (( ! EUID )); then
+	HISTFILE=~/.zsh_history_root
+else
+	HISTFILE=~/.zsh_history
+fi
+setopt INC_APPEND_HISTORY
+
+# Basic auto/tab complete:
+autoload -U compinit
+zstyle ':completion:*' menu select
+zmodload zsh/complist
+compinit -u
+_comp_options+=(globdots)       # Include hidden files.
+unsetopt completealiases
+
+# ZSH completion
+command -v op &> /dev/null && eval "$(op completion zsh)" && compdef _op op && echo "op completion"
+command -v kubectl &> /dev/null && eval "$(kubectl completion zsh)" && echo "kubectl completion"
+command -v helm &> /dev/null && source <(helm completion zsh) && echo "helm completion"
+command -v jf &> /dev/null && source <(jf completion zsh) && echo "jf completion"
+command -v gh &> /dev/null && eval "$(gh completion -s zsh)" && compdef _gh gh && echo "gh completion"
+command -v npm &> /dev/null && source <(npm completion) && echo "npm completion"
+
+# atuin
+command -v atuin &> /dev/null && eval "$(atuin init zsh)"
+
+# Vagrant command completion (start)
+if [ -f /opt/vagrant/embedded/gems/2.2.10/gems/vagrant-2.2.10/contrib/zsh ]; then
+    fpath=(/opt/vagrant/embedded/gems/2.2.10/gems/vagrant-2.2.10/contrib/zsh $fpath)
+    compinit -u
+fi
+
+#
+# Git details in prompz
+# https://salferrarello.com/zsh-git-status-prompt/
+#
+# Autoload zsh add-zsh-hook and vcs_info functions (-U autoload w/o substition, -z use zsh style)
+autoload -Uz add-zsh-hook vcs_info
+# Enable substitution in the prompt.
+setopt prompt_subst
+# Run vcs_info just before a prompt is displayed (precmd)
+add-zsh-hook precmd vcs_info
+# add ${vcs_info_msg_0} to the prompt
+# e.g. here we add the Git information in red
+PROMPT='%F{blue}${DISTRO_ICON} [%n@%m] %F{red}${vcs_info_msg_0_}%f %1~ %(#.#.$) '
+if [ -f ~/bin/kube-ps1.sh ]; then
+    source ~/bin/kube-ps1.sh
+    NEWLINE=$'\n'
+    #PROMPT='%F{blue}${DISTRO_ICON} %B%n@%m%b %F{red}${vcs_info_msg_0_}%f $(kube_ps1) [%B%1~%b] %(#.#.$) '
+    #PROMPT='%F{blue}${DISTRO_ICON} %B%n@%m%b %F{red}${vcs_info_msg_0_}%f $(kube_ps1) [%B%1~%b]'
+    #PROMPT='${NEWLINE}%F{blue}${DISTRO_ICON}  %F{black}%(?.> .)%F{red}%(?..! )%F{blue}%B%n@%m%b %F{green}${vcs_info_msg_0_}%f $(kube_ps1) ${NEWLINE}[%B%1~%b] '
+    #PROMPT='${NEWLINE}%F{blue}${DISTRO_ICON} %F{blue}%(?.> .)%F{red}%(?..! )%F{blue}%B%n@%m%b %F{green}${vcs_info_msg_0_}%f $(kube_ps1) ${NEWLINE}[%B%1~%b] '
+    PROMPT='${NEWLINE}%F{208}%B%(?.> .)%b%F{red}%(?..! )%F{208}%B%n@%m%b%f %F{green}${vcs_info_msg_0_}%f $(kube_ps1)%F{blue}%B>%b%f${NEWLINE}[%B%1~%b] '
+
+    # Disable kubernetes details in prompt by default.
+    kubeoff
+    alias kon="kubeon"
+    alias koff="kubeoff"
+fi
+# Enable checking for (un)staged changes, enabling use of %u and %c
+zstyle ':vcs_info:*' check-for-changes true
+# Set custom strings for an unstaged vcs repo changes (*) and staged changes (+)
+zstyle ':vcs_info:*' unstagedstr '!'
+zstyle ':vcs_info:*' stagedstr '+'
+# Set the format of the Git information for vcs_info
+zstyle ':vcs_info:git:*' formats       '%B> git: %b%u%c%m'
+zstyle ':vcs_info:git:*' actionformats '%B> git: {%b|%a%u%c%m'
+zstyle ':vcs_info:git*+set-message:*' hooks git-untracked
+
++vi-git-untracked() {
+  if [[ $(git rev-parse --is-inside-work-tree 2> /dev/null) == 'true' ]] && \
+     git status --porcelain | grep -m 1 '^??' &>/dev/null
+  then
+    hook_com[misc]='?'
+  fi
+}
+
+test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
+
+# pyenv & pyenv-virtualenv
+# from https://github.com/pyenv/pyenv?ref=timescale.com#set-up-your-shell-environment-for-pyenv
+# from https://www.timescale.com/blog/jupyter-notebook-tutorial-setup-python-and-jupyter-notebooks-macos/
+#
+if which pyenv > /dev/null; then
+  export PYENV_ROOT="$HOME/.pyenv"
+  [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+  eval "$(pyenv init -)"
+fi
+if which pyenv-virtualenv-init > /dev/null; then eval "$(pyenv virtualenv-init -)"; fi

@@ -1,0 +1,2 @@
+Clone repository to `%USERPROFILE%\.dotfiles` 
+and execute `New-ItemProperty 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders' Personal -Value '%USERPROFILE%\.dotfiles\user' -Type ExpandString -Force`
