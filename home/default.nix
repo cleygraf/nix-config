@@ -3,7 +3,7 @@
   imports = [
     ./packages.nix
     ./git.nix
-    ./shell.nix
+#    ./shell.nix
     ./files/programs/neovim/defaults.nix
     ./files/programs/tmux.nix
   ];
