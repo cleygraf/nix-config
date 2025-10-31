@@ -33,5 +33,14 @@
         specialArgs = { inherit inputs self primaryUser; };
       };
 
+      darwinConfigurations."mbp16m3-pl" = darwin.lib.darwinSystem {
+        system = "aarch64-darwin";
+        modules = [
+          ./darwin
+          ./hosts/mbp16m3-pl/configuration.nix
+        ];
+        specialArgs = { inherit inputs self primaryUser; };
+      };
+
     };
 }
