@@ -39,7 +39,7 @@
       "visual-studio-code"
       #"cursor"
       # Better install manually if needed:
-      #"parallels"
+      "parallels"
       #"vmware-fusion"
 
       # Graphics
